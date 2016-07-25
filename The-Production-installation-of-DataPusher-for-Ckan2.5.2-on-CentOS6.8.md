@@ -4,6 +4,7 @@
 - Your system belongs to CentOS, not ubantu. If is ubantu, you can follow the [http://docs.ckan.org/projects/datapusher/en/latest/](http://docs.ckan.org/projects/datapusher/en/latest/ "Datapusher Docs of Ckan").
 - You installed your ckan from source.
 - You have already installed CKAN on this server in the default location described in the CKAN install documentation (/usr/lib/ckan/default). If this is correct you should be able to run the following commands directly, if not you will need to adapt the previous path to your needs.
+
 # 1. Production installation and Setup #
 
 These instructions set up the DataPusher webservice on Apache running on port 8800.
@@ -83,6 +84,12 @@ Restart iptables
 (13) restart the Apache
 
 	service httpd restart
+
+**Note:**
+ 
+If you are installing the DataPusher on a different location than the default one you need to adapt the following line in the datapusher.wsgi file to point to the virtualenv you are using:
+
+    activate_this = os.path.join('/usr/lib/ckan/datapusher/bin/activate_this.py')
 
 # 2. CKAN Configuration #
 
